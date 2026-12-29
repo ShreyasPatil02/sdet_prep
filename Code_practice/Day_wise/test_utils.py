@@ -1,4 +1,4 @@
-from utils import is_palindrome
+from Code_practice.Day_wise.utils import is_palindrome
 import pytest
 
 def test_palindrome_true():

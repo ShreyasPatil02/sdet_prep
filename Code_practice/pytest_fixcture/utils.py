@@ -26,3 +26,15 @@ def calculate_pass_percentage(passed, total):
     if total == 0:
         raise ValueError("Total cannot be zero.")
     return round((passed / total) * 100, 2)
+
+def summarize_results(results):
+    summary = {}
+    for r in results:
+        summary[r] = summary.get(r, 0) + 1
+    return summary
+
+def pass_percentage(summary):
+    total = sum(summary.values())
+    if total == 0:
+        return 0.0          # avoid dividing by zero
+    return summary.get("pass", 0) / total * 100

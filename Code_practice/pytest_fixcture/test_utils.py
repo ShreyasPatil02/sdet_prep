@@ -1,4 +1,4 @@
-from utils import is_palindrome,count_vowels,summarize_results,to_int,calculate_pass_percentage
+from utils import is_palindrome,count_vowels,summarize_results,to_int,calculate_pass_percentage,pass_percentage
 import pytest
 
 def test_is_palindrome_simple_case():
@@ -34,3 +34,35 @@ def test_calculate_pass_percentage_normal():
 def test_calculate_pass_percentage_zero_total():
     with pytest.raises(ValueError, match="Total cannot be zero"):
         calculate_pass_percentage(10, 0)
+        
+@pytest.mark.parametrize("text, expected",[
+    ("Madam",True),
+    ("", True),
+    ("a",True),
+    ("ab",False),
+    ("234567",False),
+])
+def test_is_palindrome(text, expected):
+    assert is_palindrome(text) is expected
+
+@pytest.mark.parametrize("val,expected",[
+    ("12", 12), 
+    ("abc", None), 
+    ("", None), 
+    ("3.5", None), 
+    (None, None), 
+    (" 42 ", 42),
+])
+def test_fixture_to_int(val,expected):
+    assert to_int(val) == expected
+    
+@pytest.fixture
+def sample_results():
+    return ["pass", "fail", "pass", "pass"]
+
+def test_summary_counts(sample_results):
+    assert summarize_results(sample_results) == {"pass": 3, "fail": 1}
+
+def test_pass_percentage(sample_results):
+    summary = summarize_results(sample_results)
+    assert pass_percentage(summary) == 75.0
